@@ -1,0 +1,173 @@
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+  color: #ffcc00;
+}
+
+
+.background {
+  position: fixed;
+  inset: 0;
+  background-image: url("https://static.wikia.nocookie.net/five-nights-at-freddys-rus/images/a/a7/The_Office_FNaF_2_Infobox.png/revision/latest?cb=20210827094901&path-prefix=ru");
+  background-size: cover;
+  background-position: center;
+  filter: blur(4px) brightness(0.4);
+  z-index: -2;
+}
+
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+
+.title {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: #ffcc00;
+  animation: flicker 3s infinite;
+}
+
+
+.camera {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75%;
+  height: 60%;
+  border: 4px solid #ff0000;
+  box-shadow: 0 0 30px red;
+  background: rgba(0,0,0,0.8);
+  overflow: hidden;
+}
+
+
+.camera-label {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  color: #ff0000;
+  font-size: 14px;
+}
+
+
+.eyes {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 40px;
+  opacity: 0;
+  animation: eyes 10s infinite;
+}
+
+.eye {
+  width: 14px;
+  height: 14px;
+  background: red;
+  border-radius: 50%;
+  box-shadow: 0 0 20px red;
+}
+
+
+.info {
+  position: absolute;
+  top: 90px;
+  right: 30px;
+  width: 300px;
+  padding: 15px;
+  background: rgba(0,0,0,0.8);
+  border: 2px solid #ffcc00;
+  font-size: 14px;
+}
+
+
+.gallery {
+  position: absolute;
+  bottom: 110px;
+  right: 30px;
+  display: flex;
+  gap: 10px;
+}
+
+.gallery img {
+  width: 90px;
+  height: 60px;
+  object-fit: cover;
+  border: 2px solid #ffcc00;
+  filter: grayscale(100%);
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px red;
+}
+
+
+.panel {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  background: transparent;
+  color: #ffcc00;
+  border: 2px solid #ffcc00;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffcc00;
+  color: black;
+}
+
+
+
+
+@keyframes flicker {
+  0%,100% { opacity: 1; }
+  40% { opacity: 0.4; }
+  60% { opacity: 0.8; }
+}
+
+@keyframes eyes {
+  0%, 80% { opacity: 0; }
+  85%, 95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes noise {
+  from { transform: translate(0,0); }
+  to { transform: translate(-10%,10%); }
+}
+.power {
+  position: absolute;
+  bottom: 70px;
+  left: 20px;
+  font-size: 18px;
+  color: #00ff00;
+}
+
+.power.low {
+  color: red;
+  animation: flicker 1s infinite;
+}
